@@ -10,7 +10,7 @@
 // `data-page` highlight match. The parent stays expanded if any child matches.
 export const NAV = [
   {
-    label: 'General',
+    label: 'Main',
     items: [
       {
         text: 'Dashboards', icon: 'dashboard',
@@ -21,17 +21,7 @@ export const NAV = [
           { key: 'dashboard-4', href: 'index4.html', text: 'System health' }
         ]
       },
-      {
-        text: 'Forms', icon: 'forms', badge: { text: 'Hot', cls: 'badge-red' },
-        children: [
-          { key: 'forms',            href: 'form.html',            text: 'General' },
-          { key: 'form-advanced',    href: 'form_advanced.html',   text: 'Advanced controls' },
-          { key: 'form-buttons',     href: 'form_buttons.html',    text: 'Buttons' },
-          { key: 'form-upload',      href: 'form_upload.html',     text: 'Upload' },
-          { key: 'form-validation',  href: 'form_validation.html', text: 'Validation' },
-          { key: 'form-wizards',     href: 'form_wizards.html',    text: 'Wizard' }
-        ]
-      },
+
       {
         text: 'Tables', icon: 'tables',
         children: [
@@ -47,8 +37,22 @@ export const NAV = [
           { key: 'other-charts', href: 'other_charts.html', text: 'SVG charts' }
         ]
       },
-      { key: 'calendar', href: 'calendar.html', text: 'Calendar', icon: 'calendar' },
-      { key: 'map',      href: 'map.html',      text: 'Map',      icon: 'map' }
+      {
+        text: 'Projects', icon: 'projects',
+        children: [
+          { key: 'projects',       href: 'projects.html',       text: 'All projects' },
+          { key: 'project-detail', href: 'project_detail.html', text: 'Project detail' },
+          { key: 'kanban',         href: 'kanban.html',         text: 'Work board' }
+        ]
+      },
+      { key: 'calendar',      href: 'calendar.html',      text: 'Calendar',      icon: 'calendar' },
+      { key: 'map',           href: 'map.html',           text: 'Map',           icon: 'map' },
+      { key: 'notifications', href: 'notifications.html', text: 'Notifications', icon: 'bell' },
+      { key: 'user_management', href: 'user_management.html',  text: 'User management', icon: 'profile' },
+      { key: 'users',           href: 'contacts.html',         text: 'Contacts',        icon: 'users' },
+      { key: 'profile',         href: 'profile.html',          text: 'Your profile',    icon: 'profile' },
+      { key: 'settings',        href: 'settings.html',         text: 'Settings',        icon: 'settings' },
+      { key: 'faq',             href: 'faq.html',              text: 'Help center',     icon: 'help' }
     ]
   },
   {
@@ -56,15 +60,24 @@ export const NAV = [
     items: [
       { key: 'chat',          href: 'chat.html',          text: 'Chat',          icon: 'chat', badge: { text: '3', cls: 'badge-teal' } },
       { key: 'inbox',         href: 'inbox.html',         text: 'Inbox',         icon: 'mail' },
-      { key: 'kanban',        href: 'kanban.html',        text: 'Kanban',        icon: 'kanban' },
       { key: 'files',         href: 'file_manager.html',  text: 'Files',         icon: 'files' },
-      { key: 'notifications', href: 'notifications.html', text: 'Notifications', icon: 'bell' }
+
+      {
+        text: 'Forms', icon: 'forms', badge: { text: 'Hot', cls: 'badge-red' },
+        children: [
+          { key: 'forms',            href: 'form.html',            text: 'General' },
+          { key: 'form-advanced',    href: 'form_advanced.html',   text: 'Advanced controls' },
+          { key: 'form-buttons',     href: 'form_buttons.html',    text: 'Buttons' },
+          { key: 'form-upload',      href: 'form_upload.html',     text: 'Upload' },
+          { key: 'form-validation',  href: 'form_validation.html', text: 'Validation' },
+          { key: 'form-wizards',     href: 'form_wizards.html',    text: 'Wizard' }
+        ]
+      }
     ]
   },
   {
     label: 'E-commerce',
     items: [
-      { key: 'storefront', href: 'e_commerce.html',    text: 'Storefront', icon: 'shop' },
       { key: 'product',    href: 'product_detail.html', text: 'Product',   icon: 'tag' },
       {
         text: 'Orders', icon: 'cart',
@@ -77,13 +90,7 @@ export const NAV = [
       { key: 'pricing', href: 'pricing_tables.html', text: 'Pricing', icon: 'price' }
     ]
   },
-  {
-    label: 'Projects',
-    items: [
-      { key: 'projects',       href: 'projects.html',       text: 'All projects', icon: 'projects' },
-      { key: 'project-detail', href: 'project_detail.html', text: 'Project detail', icon: 'pages' }
-    ]
-  },
+
   {
     label: 'UI library',
     items: [
@@ -94,16 +101,6 @@ export const NAV = [
       { key: 'typography', href: 'typography.html',       text: 'Typography', icon: 'type' },
       { key: 'icons',      href: 'icons.html',            text: 'Icons',      icon: 'icons' },
       { key: 'media',      href: 'media_gallery.html',    text: 'Media',      icon: 'media' }
-    ]
-  },
-  {
-    label: 'Admin',
-    items: [
-      { key: 'users',           href: 'contacts.html',         text: 'Contacts',        icon: 'users' },
-      { key: 'user_management', href: 'user_management.html',  text: 'User management', icon: 'profile' },
-      { key: 'profile',         href: 'profile.html',          text: 'Your profile',    icon: 'profile' },
-      { key: 'settings',        href: 'settings.html',         text: 'Settings',        icon: 'settings' },
-      { key: 'faq',             href: 'faq.html',              text: 'Help center',     icon: 'help' }
     ]
   },
   {

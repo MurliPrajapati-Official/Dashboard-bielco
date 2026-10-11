@@ -267,7 +267,7 @@ function openShortcutsModal() {
           <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:var(--text-muted);margin:14px 0 6px">Navigation</div>
           ${row('G then D', 'Go to dashboard')}
           ${row('G then I', 'Go to inbox')}
-          ${row('G then K', 'Go to kanban')}
+          ${row('G then K', 'Go to work board')}
         </div>
         <div>
           <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:var(--text-muted);margin:4px 0 6px">Inbox</div>

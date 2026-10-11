@@ -132,7 +132,7 @@ export function openProjectModal({ title, client, status, sCls, desc, pct, due, 
     size: 'lg',
     actions: [
       { label: 'Close', variant: 'outline' },
-      { label: 'Open project', variant: 'primary', action: () => showToast(`Opening: ${title}`) }
+      { label: 'Open project', variant: 'primary', action: () => { localStorage.setItem('current_project', JSON.stringify({ title, client, status, sCls, desc, pct, due, members })); window.location.href = 'project_detail.html'; } }
     ]
   });
 }

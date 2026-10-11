@@ -125,5 +125,99 @@
 </div>
 </main>
 
+<script type="module">
+// Load chosen project details
+const projectJson = localStorage.getItem('current_project');
+if (projectJson) {
+  try {
+    const project = JSON.parse(projectJson);
+
+    // Update document title & page header title
+    document.title = `Project — ${project.title} | Gentelella 2026 v4`;
+    document.body.setAttribute('data-breadcrumb', `Home > Projects > ${project.title}`);
+    
+    const pretitle = document.querySelector('.page-pretitle');
+    if (pretitle) pretitle.textContent = `Project · ${project.client}`;
+
+    const titleEl = document.querySelector('.page-title');
+    if (titleEl) titleEl.textContent = project.title;
+
+    // Update description card
+    const overviewCardBody = document.querySelector('.card-body');
+    if (overviewCardBody) {
+      overviewCardBody.textContent = project.desc;
+    }
+
+    // Update status element
+    const statusEl = document.querySelector('.page-actions .status');
+    if (statusEl) {
+      statusEl.textContent = project.status;
+      statusEl.className = `status status-${project.sCls}`;
+    }
+
+    // Update progress bars & details
+    const overallPctVal = document.querySelector('.progress-thin').parentElement.querySelector('.cell-strong');
+    if (overallPctVal) overallPctVal.textContent = `${project.pct}%`;
+    const overallProgressBar = document.querySelector('.progress-thin .bar');
+    if (overallProgressBar) {
+      overallProgressBar.style.width = `${project.pct}%`;
+      overallProgressBar.style.background = project.sCls === 'red' ? 'var(--red)' : project.sCls === 'yellow' ? 'var(--yellow)' : 'var(--primary)';
+    }
+
+    // Details block section:
+    // Client row:
+    const clientStrong = document.querySelector('.card-body strong');
+    if (clientStrong) clientStrong.textContent = project.client;
+
+    // Due date in details:
+    document.querySelectorAll('.card-body > div').forEach(div => {
+      if (div.textContent.includes('Due')) {
+        div.innerHTML = `<span style="color:var(--text-muted)">Due</span> · ${project.due}`;
+      }
+    });
+
+    // Update team members list
+    const MEMBER_NAMES = {
+      SK: { name: 'Sarah Kowalski', role: 'Designer',  color: 'azure' },
+      MR: { name: 'Michael Reyes',  role: 'Engineer',  color: 'purple' },
+      EW: { name: 'Emily Wang',     role: 'PM',        color: 'yellow' },
+      MK: { name: 'Mark Kim',       role: 'Engineer',  color: 'red' },
+      LP: { name: 'Lina Park',      role: 'Marketing', color: 'green' },
+      DR: { name: 'Diego Reyes',    role: 'Sales',     color: 'blue' },
+      YT: { name: 'Yuki Tanaka',    role: 'Support',   color: 'primary' },
+      TH: { name: 'Tom Hardy',      role: 'Engineer',  color: 'purple' },
+      A:  { name: 'Aigars Silkalns', role: 'Admin',    color: 'primary' }
+    };
+    const COLOR_VAR = {
+      primary: 'var(--primary)',
+      azure:   'var(--azure)',
+      purple:  'var(--purple)',
+      yellow:  'var(--yellow)',
+      red:     'var(--red)',
+      green:   'var(--green)',
+      blue:    'var(--blue)'
+    };
+
+    // Find the Team card (the last card)
+    const teamCardBody = document.querySelectorAll('.card')[5]?.querySelector('.card-body');
+    if (teamCardBody && project.members) {
+      teamCardBody.innerHTML = project.members.map((m, index) => {
+        const info = MEMBER_NAMES[m] || { name: m, role: 'Team member', color: 'primary' };
+        const isLast = index === project.members.length - 1;
+        return `
+          <div class="visitor-row" style="${isLast ? '' : 'border-bottom:1px solid var(--border-color-light);'}padding:8px 0;display:flex;align-items:center;gap:10px">
+            <div class="cell-avatar" style="width:28px;height:28px;font-size:11px;background:${COLOR_VAR[info.color] || 'var(--primary)'}">${m}</div>
+            <span class="visitor-name cell-strong">${info.name}</span><span style="font-size:11px;color:var(--text-muted);margin-left:auto">${info.role}</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+  } catch (err) {
+    console.error('Error parsing project data:', err);
+  }
+}
+</script>
+
 </body>
 </html>

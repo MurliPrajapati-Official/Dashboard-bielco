@@ -1314,7 +1314,7 @@
 .fm-grid.view-list .fm-item {
   padding: 8px 12px;
   display: grid;
-  grid-template-columns: 36px 1fr auto auto auto;
+  grid-template-columns: 36px 1.5fr 1fr auto auto;
   gap: var(--space-3);
   align-items: center;
 }
@@ -1362,14 +1362,16 @@
   cursor: pointer;
   border-radius: 50%;
   color: var(--text-disabled);
-  opacity: 0;
+  opacity: 0.4;
   transition: opacity 100ms, color 100ms, background 100ms;
 }
 .fm-grid.view-list .fm-star { position: static; opacity: 1; }
 .fm-item:hover .fm-star,
 .fm-item.starred .fm-star { opacity: 1; }
-.fm-star.on { color: var(--yellow); }
-.fm-star:hover { background: var(--bg-surface-secondary); color: var(--yellow); }
+.fm-star.on { color: var(--yellow); opacity: 1; }
+.fm-star:hover { background: var(--bg-surface-secondary); color: var(--yellow); opacity: 1 !important; }
+
+
 
 .fm-item-menu {
   position: absolute;
@@ -1385,12 +1387,12 @@
   justify-content: center;
   cursor: pointer;
   color: var(--text-muted);
-  opacity: 0;
+  opacity: 0.4;
   transition: opacity 100ms, background 100ms;
 }
 .fm-grid.view-list .fm-item-menu { position: static; opacity: 1; }
-.fm-item:hover .fm-item-menu { opacity: 1; }
-.fm-item-menu:hover { background: var(--bg-surface-secondary); color: var(--text); }
+.fm-item:hover .fm-item-menu { opacity: 0.8; }
+.fm-item-menu:hover { background: var(--bg-surface-secondary); color: var(--text); opacity: 1 !important; }
 
 .fm-empty {
   padding: 60px 20px;

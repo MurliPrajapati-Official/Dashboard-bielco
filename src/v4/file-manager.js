@@ -9,10 +9,6 @@ import { openMenu } from './menus.js';
 // Folder tree (children form a hierarchy via path)
 const TREE = [
   { id: 'root',      name: 'My Drive',  parent: null,    icon: 'drive' },
-  { id: 'projects',  name: 'Projects',  parent: 'root',  icon: 'folder' },
-  { id: 'design',    name: 'Design',    parent: 'projects', icon: 'folder' },
-  { id: 'eng',       name: 'Engineering', parent: 'projects', icon: 'folder' },
-  { id: 'marketing', name: 'Marketing', parent: 'root',  icon: 'folder' },
   { id: 'shared',    name: 'Shared with me', parent: null, icon: 'shared' },
   { id: 'starred',   name: 'Starred',   parent: null,    icon: 'starred' },
   { id: 'trash',     name: 'Trash',     parent: null,    icon: 'trash' }
@@ -39,33 +35,7 @@ const FILE_TYPES = {
 
 // Files (folder = type 'folder') by parent id
 let nextId = 1;
-const FILES = [
-  // root
-  { id: nextId++, parent: 'root', type: 'folder', name: 'Projects',  modified: 'Apr 28, 2026', size: '—',     starred: false },
-  { id: nextId++, parent: 'root', type: 'folder', name: 'Marketing', modified: 'Apr 27, 2026', size: '—',     starred: false },
-  { id: nextId++, parent: 'root', type: 'pdf',    name: 'Q2 Plan.pdf',           modified: 'Apr 28, 2026', size: '2.4 MB', starred: true },
-  { id: nextId++, parent: 'root', type: 'doc',    name: 'Onboarding Guide.docx', modified: 'Apr 26, 2026', size: '156 KB', starred: false },
-  { id: nextId++, parent: 'root', type: 'xls',    name: 'Q1 Metrics.xlsx',        modified: 'Apr 22, 2026', size: '892 KB', starred: true },
-  { id: nextId++, parent: 'root', type: 'img',    name: 'team-photo.jpg',         modified: 'Apr 18, 2026', size: '4.2 MB', starred: false },
-  // projects
-  { id: nextId++, parent: 'projects', type: 'folder', name: 'Design',      modified: 'Apr 28, 2026', size: '—', starred: false },
-  { id: nextId++, parent: 'projects', type: 'folder', name: 'Engineering', modified: 'Apr 28, 2026', size: '—', starred: false },
-  { id: nextId++, parent: 'projects', type: 'doc',    name: 'Sprint Plan.md',     modified: 'Apr 28, 2026', size: '12 KB',  starred: false },
-  // design
-  { id: nextId++, parent: 'design', type: 'fig',   name: 'Dashboard Mockups.fig', modified: 'Apr 28, 2026', size: '38 MB',  starred: true },
-  { id: nextId++, parent: 'design', type: 'fig',   name: 'Component Library.fig', modified: 'Apr 27, 2026', size: '24 MB',  starred: true },
-  { id: nextId++, parent: 'design', type: 'img',   name: 'logo-final.png',        modified: 'Apr 25, 2026', size: '420 KB', starred: false },
-  { id: nextId++, parent: 'design', type: 'img',   name: 'brand-guide.pdf',       modified: 'Apr 20, 2026', size: '3.1 MB', starred: false },
-  // engineering
-  { id: nextId++, parent: 'eng', type: 'code',  name: 'api-schema.json',       modified: 'Apr 28, 2026', size: '48 KB',  starred: false },
-  { id: nextId++, parent: 'eng', type: 'code',  name: 'deployment.yaml',       modified: 'Apr 28, 2026', size: '8 KB',   starred: false },
-  { id: nextId++, parent: 'eng', type: 'doc',   name: 'Architecture.md',       modified: 'Apr 26, 2026', size: '34 KB',  starred: false },
-  { id: nextId++, parent: 'eng', type: 'zip',   name: 'archive-q1.zip',        modified: 'Apr 12, 2026', size: '184 MB', starred: false },
-  // marketing
-  { id: nextId++, parent: 'marketing', type: 'video', name: 'Product Launch.mp4',   modified: 'Apr 27, 2026', size: '128 MB', starred: false },
-  { id: nextId++, parent: 'marketing', type: 'doc',   name: 'Press Release.docx',   modified: 'Apr 25, 2026', size: '89 KB',  starred: false },
-  { id: nextId++, parent: 'marketing', type: 'xls',   name: 'Campaign Budget.xlsx', modified: 'Apr 23, 2026', size: '124 KB', starred: false }
-];
+const FILES = [];
 
 let currentId = 'root';
 let viewMode = 'grid'; // or 'list'
@@ -160,7 +130,7 @@ function renderFiles() {
     const isFolder = f.type === 'folder';
     const tcfg = isFolder ? null : (FILE_TYPES[f.type] || FILE_TYPES.zip);
     return `
-      <button type="button" class="fm-item${f.starred ? ' starred' : ''}" data-id="${f.id}" data-type="${f.type}">
+      <div class="fm-item${f.starred ? ' starred' : ''}" data-id="${f.id}" data-type="${f.type}" style="cursor: pointer;">
         <div class="fm-item-icon" style="${isFolder ? '' : `background:${tcfg.bg};color:${tcfg.color}`}">
           ${isFolder
     ? '<svg width="32" height="32" viewBox="0 0 32 32" fill="var(--primary-lt)" stroke="var(--primary)" stroke-width="1.2"><path d="M4 8a2 2 0 012-2h6l3 3h11a2 2 0 012 2v13a2 2 0 01-2 2H6a2 2 0 01-2-2V8z"/></svg>'
@@ -174,7 +144,7 @@ function renderFiles() {
         <button type="button" class="fm-item-menu" data-menu="${f.id}" aria-label="More options">
           <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><circle cx="8" cy="3" r="1.2"/><circle cx="8" cy="8" r="1.2"/><circle cx="8" cy="13" r="1.2"/></svg>
         </button>
-      </button>
+      </div>
     `;
   }).join('');
 }
@@ -197,8 +167,17 @@ function deleteFile(id) {
   if (i > -1) {
     const f = FILES[i];
     FILES.splice(i, 1);
+    
+    // Synchronize removal with TREE if it was a folder node
+    if (f.type === 'folder' && f.idRef) {
+      const tIdx = TREE.findIndex((t) => t.id === f.idRef);
+      if (tIdx > -1) {
+        TREE.splice(tIdx, 1);
+      }
+    }
+    
     renderAll();
-    showToast(`Moved to trash: ${f.name}`);
+    showToast(`Deleted: ${f.name}`);
   }
 }
 
@@ -286,6 +265,8 @@ export function initFileManager() {
       if (f) { f.starred = !f.starred; renderFiles(); }
       return;
     }
+
+    
     const menu = e.target.closest('[data-menu]');
     if (menu) {
       e.stopPropagation();
@@ -294,7 +275,7 @@ export function initFileManager() {
       const f = FILES.find((x) => x.id === id);
       if (!f) {return;}
       const items = f.type === 'folder' ? [
-        { label: 'Open',     action: () => navigateTo(getNode(f.name.toLowerCase())?.id || currentId) },
+        { label: 'Open',     action: () => navigateTo(f.idRef || currentId) },
         { label: 'Rename',   action: () => renameFile(id) },
         '-',
         { label: 'Delete',   action: () => deleteFile(id) }
@@ -312,13 +293,10 @@ export function initFileManager() {
     const item = e.target.closest('.fm-item');
     if (!item) {return;}
     if (item.dataset.type === 'folder') {
-      // Look up folder node by name in current children
       const f = FILES.find((x) => x.id === parseInt(item.dataset.id, 10));
-      if (!f) {return;}
-      // Find tree node matching this folder name + parent
-      const node = TREE.find((n) => n.parent === f.parent && n.name === f.name)
-                || TREE.find((n) => n.name === f.name);
-      if (node) {navigateTo(node.id);}
+      if (f && f.idRef) {
+        navigateTo(f.idRef);
+      }
     } else {
       const f = FILES.find((x) => x.id === parseInt(item.dataset.id, 10));
       if (f) {showToast(`Preview: ${f.name}`);}
@@ -352,8 +330,17 @@ export function initFileManager() {
         { label: 'Create', variant: 'primary', action: ({ body }) => {
           const name = body.querySelector('input').value.trim();
           if (!name) { showToast('Folder name is required', { variant: 'warning' }); return false; }
-          FILES.push({ id: nextId++, parent: currentId, type: 'folder', name, modified: 'just now', size: '—', starred: false });
-          renderFiles();
+          
+          // Generate unified ID for TREE and FILES link
+          const folderId = `folder-${Date.now()}`;
+          
+          // 1. Add to TREE structure
+          TREE.push({ id: folderId, name, parent: currentId, icon: 'folder' });
+          
+          // 2. Add to FILES list
+          FILES.push({ id: nextId++, parent: currentId, type: 'folder', name, idRef: folderId, modified: 'just now', size: '—', starred: false });
+          
+          renderAll();
           showToast(`Folder created: ${name}`, { variant: 'success' });
           return true;
         } }
